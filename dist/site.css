@@ -1,0 +1,111 @@
+/* ULLAN GPS · diseño 2026-12 (se carga después de style.css e interactive.css) */
+:root{--forest:#12372a;--deep:#0e2a1f;--lime:#d3f59d;--sage:#e8efe1;--paper:#f6f8f2;--ink:#173024;--muted:#5b6d5e;--line:#d6dfcf}
+body{background:var(--paper);color:var(--ink)}
+.section{padding:120px 7%}
+h2{font-size:clamp(36px,4.4vw,62px);letter-spacing:-.05em;line-height:1.04}
+
+/* Cabecera común de sección */
+.u-head{display:flex;justify-content:space-between;align-items:end;gap:8%;margin-bottom:56px}
+.u-head h2{max-width:640px}
+.u-head>p{max-width:380px;font-size:17px;line-height:1.7;color:var(--muted)}
+
+/* Portada */
+.u-hero{min-height:0;padding:40px 6% 70px;background:radial-gradient(70% 90% at 78% 40%,#dfe9d3 0%,transparent 70%),var(--paper)}
+.u-hero .hero-grid{grid-template-columns:1fr 1.1fr;min-height:620px}
+.u-hero .hero-copy h1{font-size:clamp(50px,6.2vw,96px);letter-spacing:-.065em;line-height:.98;margin:0 0 28px;color:var(--forest)}
+.u-hero .hero-description{font-size:19px;max-width:470px;color:#4b6150;margin-bottom:34px}
+.u-hero-actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.u-hero .hero-copy .text-link{display:inline-block;margin:0}
+.u-trust{list-style:none;padding:0;margin:44px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.u-trust li{font-size:13px;font-weight:600;color:var(--forest);background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 14px}
+.u-hero .hero-product{height:620px}
+.u-hero .product-halo{display:none}
+
+/* Tres pasos */
+.u-steps{background:#fff}
+.u-step-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.u-step-list:before{content:"";position:absolute;left:28px;right:12%;top:28px;height:2px;background:repeat-x left/12px 2px linear-gradient(90deg,var(--line) 60%,transparent 0)}
+.u-step-list li{position:relative}
+.u-num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--forest);font:800 22px Manrope,Arial,sans-serif;position:relative;margin-bottom:28px;box-shadow:0 0 0 8px #fff}
+.u-step-list h3{font-size:26px;letter-spacing:-.04em;margin-bottom:12px}
+.u-step-list p{font-size:16px;line-height:1.7;color:var(--muted);max-width:330px}
+
+/* Simulador */
+.u-try{background:var(--sage)}
+.u-try .vzw{margin-top:0}
+
+/* Qué hace */
+.u-features{display:grid;grid-template-columns:1.05fr 1fr;background:var(--deep);color:#fff;min-height:720px}
+.u-features-photo{position:relative;overflow:hidden}
+.u-features-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% center}
+.u-features-photo span{position:absolute;left:20px;bottom:16px;font-size:12px;color:#fff;background:#0e2a1fb3;padding:4px 10px;border-radius:20px}
+.u-features-copy{padding:110px 8% 100px 7%;align-self:center}
+.u-features-copy h2{margin-bottom:48px}
+.u-feature-list{list-style:none;padding:0;margin:0}
+.u-feature-list li{display:flex;gap:22px;padding:24px 0;border-top:1px solid #ffffff1f}
+.u-feature-list li:last-child{border-bottom:1px solid #ffffff1f}
+.u-feature-list svg{flex-shrink:0;width:44px;height:44px;padding:10px;border-radius:12px;background:#d3f59d1a;fill:none;stroke:var(--lime);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.u-feature-list h3{font-size:21px;letter-spacing:-.03em;margin-bottom:6px}
+.u-feature-list p{font-size:15px;line-height:1.65;color:#c4d4c0;max-width:420px}
+
+/* Modelos y selector */
+.models{background:var(--paper)}
+.u-chooser{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:28px}
+.u-chooser>p:first-child{font-weight:600;font-size:17px}
+.u-chooser-buttons{display:flex;gap:8px}
+.u-chooser-buttons button{min-height:44px;padding:10px 20px;border-radius:30px;border:1px solid #b9c8b0;background:#fff;color:var(--forest);font-weight:600;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.u-chooser-buttons button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.u-chooser-result{flex-basis:100%;font-size:15px;color:var(--muted)}
+.u-chooser-result:empty{display:none}
+.model-grid{margin-top:0}
+.model-card{background:#fff;border-radius:20px;padding:36px 36px 34px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.model-card h3{margin:14px 0 18px}
+.model-card ul{margin:18px 0 28px}
+.u-badge{display:none;position:absolute;top:-13px;right:24px;background:var(--lime);color:var(--forest);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+.model-card.is-recommended{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest),0 24px 50px -30px #12372a80}
+.model-card.is-recommended .u-badge{display:block}
+#calc-slot{margin-top:28px}
+.calc{margin-top:28px}
+
+/* Ficha */
+.spec-section{background:#fff}
+.spec-section .u-head{margin-bottom:0}
+.spec-numbers{margin:48px 0 32px}
+
+/* Preguntas y cierre */
+.faq{background:var(--paper)}
+.faq h2{font-size:clamp(36px,3.6vw,52px)}
+.purchase{background:var(--forest)}
+
+@media(max-width:1050px){.u-hero .hero-product{height:520px}.u-hero .hero-grid{min-height:540px}.u-features{grid-template-columns:1fr 1fr}.u-features-copy{padding:80px 6%}}
+@media(max-width:760px){
+  .section{padding:72px 6%}
+  .u-head{display:block;margin-bottom:36px}
+  .u-head>p{margin-top:16px;font-size:16px}
+  .u-hero{padding:28px 6% 40px}
+  .u-hero .hero-grid{display:flex;flex-direction:column;min-height:0}
+  .u-hero .hero-copy{padding-top:24px}
+  .u-hero .hero-copy h1{font-size:clamp(44px,12.5vw,64px);margin-bottom:20px}
+  .u-hero .hero-description{font-size:17px;margin-bottom:26px}
+  .u-hero .hero-copy .text-link{margin:0;font-size:14px}
+  .u-trust{margin-top:28px}
+  .u-hero .hero-product{height:380px;margin:10px -5% 0}
+  .u-step-list{grid-template-columns:1fr;gap:30px}
+  .u-step-list:before{left:27px;right:auto;top:28px;bottom:40px;width:2px;height:auto;background:repeat-y top/2px 12px linear-gradient(180deg,var(--line) 60%,transparent 0)}
+  .u-step-list li{display:grid;grid-template-columns:56px 1fr;column-gap:20px}
+  .u-num{margin:0;grid-row:span 2}
+  .u-step-list h3{font-size:22px;align-self:center;margin:0 0 6px}
+  .u-features{grid-template-columns:1fr;min-height:0}
+  .u-features-photo{height:300px}
+  .u-features-copy{padding:60px 6% 64px}
+  .u-features-copy h2{margin-bottom:28px}
+  .u-feature-list li{gap:16px;padding:20px 0}
+  .u-chooser{padding:20px}
+  .u-chooser-buttons{width:100%}
+  .u-chooser-buttons button{flex:1}
+  .model-card{padding:28px 24px}
+}
+.u-hero .hero-copy h1{font-size:clamp(48px,5.3vw,84px)}
+.model-price{margin-bottom:6px}
+.model-card ul{margin-top:22px}
+@media(max-width:760px){.u-hero .hero-copy h1{font-size:clamp(42px,11.5vw,62px)}}
