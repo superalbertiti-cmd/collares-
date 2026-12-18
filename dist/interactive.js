@@ -141,7 +141,7 @@
     }).observe(total, { childList: true, characterData: true, subtree: true });
   }
   /* Calculadora de estimación (misma lógica de precios que la consulta) */
-  const anchor = $('.antenna-accessory');
+  const anchor = $('.antenna-accessory') || $('#calc-slot');
   if (anchor) {
     const PRICE = { mobile: 100, antenna: 110, unit: 800 };
     const money = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€';

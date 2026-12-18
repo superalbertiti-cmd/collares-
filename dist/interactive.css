@@ -111,3 +111,12 @@ nav a[aria-current="true"] { color: #143f27; }
 .calc-seg button[aria-pressed="false"] { color: #c2d4bd; background: transparent; }
 .calc-seg button[aria-pressed="true"] { background: #d3f59d; color: #12372a; }
 .calc-row output { align-self: baseline; }
+
+/* Versión condensada (dic 2026) */
+.story-heading>p:first-child{font:500 clamp(30px,3.4vw,46px)/1.1 Manrope,Arial,sans-serif;letter-spacing:-.05em;color:#fff}
+.story-copy h2{margin-bottom:22px}
+.story-copy>p{color:#d3dece;font-size:17px;max-width:440px}
+.product-story{padding-bottom:40px}
+.fence-short{max-width:640px;margin-top:28px;font-size:14px;color:var(--muted);border-left:2px solid #92ac70;padding-left:16px}
+.hero-copy h1{margin-top:0}
+.cows-heading>p{max-width:460px}

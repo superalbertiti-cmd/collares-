@@ -1,6 +1,6 @@
 # ULLAN GPS
 
-Web de collares localizadores para vacas, con las imágenes y el logo ULLAN GPS. Incluye capa de interacción: collar con puntos clicables, simulador de vallado virtual, calculadora de estimación y animaciones al hacer scroll.
+Web de collares localizadores para vacas, con las imágenes y el logo ULLAN GPS. Página condensada (dic 2026): portada con collar interactivo, modelos y calculadora, cómo funciona, simulador de vallado virtual, ficha técnica, preguntas frecuentes y contacto por WhatsApp.
 
 ## Abrir en local
 
