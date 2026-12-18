@@ -12,16 +12,16 @@ function updateOrder(){
  const antennaInput=document.getElementById('antenna-quantity');const antennas=withAntenna?Math.min(999,Math.max(0,parseInt(antennaInput.value,10)||0)):0;
  antennaInput.value=withAntenna?antennas:antennaInput.value;document.getElementById('antenna-options').hidden=!withAntenna;
  document.getElementById('minus').disabled=count===1;document.getElementById('plus').disabled=count===9999;
- const total=count*(withAntenna?110:100)+antennas*800;
- const formatted=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(total);
- document.getElementById('estimated-total').textContent=formatted+' aprox.';
- const money=value=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
- const lines=[`${count} ${count===1?'collar':'collares'} ${withAntenna?'con antena':'5G'} × ${money(withAntenna?110:100)} = ${money(count*(withAntenna?110:100))}`];
- if(withAntenna)lines.push(`${antennas} ${antennas===1?'antena':'antenas'} × ${money(800)} = ${money(antennas*800)}`);
+ const total=count*(withAntenna?140:120)+antennas*1400;
+ const formatted=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(total);
+ document.getElementById('estimated-total').textContent=formatted+' + IVA';
+ const money=value=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(value);
+ const lines=[`${count} ${count===1?'collar':'collares'} ${withAntenna?'con antena':'4G'} × ${money(withAntenna?140:120)} = ${money(count*(withAntenna?140:120))}`];
+ if(withAntenna)lines.push(`${antennas} ${antennas===1?'antena':'antenas'} × ${money(1400)} = ${money(antennas*1400)}`);
  document.getElementById('estimate-breakdown').replaceChildren(...lines.map(text=>{const line=document.createElement('p');line.textContent=text;return line;}));
- document.getElementById('selected-model-name').textContent=withAntenna?'Para vacas · Con antena':'Para vacas · 5G';
+ document.getElementById('selected-model-name').textContent=withAntenna?'Para vacas · Con antena':'Para vacas · 4G';
  const region=province.value.trim();
- const message=`Hola, me interesan ${count} ${count===1?'collar':'collares'} ULLAN GPS ${withAntenna?'con antena':'5G'} para vacas${withAntenna?' y '+antennas+' '+(antennas===1?'antena':'antenas'):''}${region?' para una finca en '+region:''}. La estimación orientativa de equipos es ${formatted}. Quiero confirmar disponibilidad, configuración, impuestos, envío, instalación y posibles cuotas antes de comprar.`;
+ const message=`Hola, me interesan ${count} ${count===1?'collar':'collares'} ULLAN GPS ${withAntenna?'con antena':'4G'} para vacas${withAntenna?' y '+antennas+' '+(antennas===1?'antena':'antenas'):''}${region?' para una finca en '+region:''}. La estimación de equipos es ${formatted} + IVA. Quiero confirmar disponibilidad, configuración, impuestos, envío, instalación y posibles cuotas antes de comprar.`;
  document.getElementById('order-whatsapp').href='https://wa.me/34603682555?text='+encodeURIComponent(message);
 }
 document.getElementById('collar-model').addEventListener('change',updateOrder);

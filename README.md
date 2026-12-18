@@ -18,7 +18,7 @@ Tras publicar, actualiza el dominio de las etiquetas canonical, Open Graph, dato
 - `dist/style.css` y `dist/app.js`: estilos e interacciones.
 - `dist/`: imágenes WebP, logo, favicon, tipografías y páginas informativas.
 - WhatsApp: +34 603 682 555.
-- Precios orientativos: collar 5G 100 €, collar con antena 110 €, antena aparte 800 €.
+- Precios orientativos: collar 4G 120 € + IVA, collar con antena 140 € + IVA, antena aparte 1.400 € + IVA.
 
 ## Estado comercial
 

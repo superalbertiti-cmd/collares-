@@ -143,7 +143,7 @@
   /* Calculadora de estimación (misma lógica de precios que la consulta) */
   const anchor = $('.antenna-accessory') || $('#calc-slot');
   if (anchor) {
-    const PRICE = { mobile: 100, antenna: 110, unit: 800 };
+    const PRICE = { mobile: 120, antenna: 140, unit: 1400 };
     const money = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€';
     const calc = document.createElement('div');
     calc.className = 'calc'; calc.id = 'calculadora';
@@ -151,16 +151,16 @@
       <div class="calc-head"><h3>Calcula tu estimación.</h3><p>Mueve el control y mira al momento el importe orientativo de los equipos.</p></div>
       <div class="calc-body">
         <div class="calc-seg" role="group" aria-label="Modelo de collar">
-          <button type="button" data-m="mobile" aria-pressed="true">5G · 100 €</button>
-          <button type="button" data-m="antenna" aria-pressed="false">Antena · 110 €</button>
+          <button type="button" data-m="mobile" aria-pressed="true">4G · 120 €</button>
+          <button type="button" data-m="antenna" aria-pressed="false">Antena · 140 €</button>
         </div>
         <div class="calc-row"><label for="calc-range">Collares, uno por vaca <output id="calc-out" aria-live="polite">20</output></label>
           <input id="calc-range" type="range" min="1" max="200" value="20" aria-label="Número de collares"></div>
         <div class="calc-row"><label for="calc-num">¿Más de 200 o una cifra exacta?</label><input class="calc-num" id="calc-num" type="number" inputmode="numeric" min="1" max="9999" value="20"></div>
-        <div class="calc-row calc-ant" hidden><label for="calc-ant">Antenas (unos 800 € cada una)</label><input class="calc-num" id="calc-ant" type="number" inputmode="numeric" min="0" max="999" value="1"></div>
-        <div class="calc-total"><span>Estimación de equipos</span><strong id="calc-total" aria-live="polite">2.000 € aprox.</strong><small id="calc-detail"></small></div>
+        <div class="calc-row calc-ant" hidden><label for="calc-ant">Antenas (1.400 € + IVA cada una)</label><input class="calc-num" id="calc-ant" type="number" inputmode="numeric" min="0" max="999" value="1"></div>
+        <div class="calc-total"><span>Estimación de equipos</span><strong id="calc-total" aria-live="polite">2.400 € + IVA</strong><small id="calc-detail"></small></div>
         <a class="button light" id="calc-wa" href="https://wa.me/34603682555" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span aria-hidden="true">＋</span></a>
-        <p class="calc-fine">Solo equipos. IVA, envío, instalación, SIM y cuotas de servicio aparte. Te confirmamos el importe final antes de contratar.</p>
+        <p class="calc-fine">Precios sin IVA. Envío, instalación, SIM y cuotas de servicio aparte. Te confirmamos el importe final antes de contratar.</p>
       </div>`;
     anchor.before(calc);
     const range = $('#calc-range', calc), num = $('#calc-num', calc), ant = $('#calc-ant', calc), out = $('#calc-out', calc);
@@ -169,9 +169,9 @@
     const clamp = (v, a, b, d) => { const n = parseInt(v, 10); return Number.isNaN(n) ? d : Math.min(b, Math.max(a, n)); };
     const animateTo = (to) => {
       cancelAnimationFrame(tween);
-      if (calm.matches) { shown = to; totalEl.textContent = money(to) + ' aprox.'; return; }
+      if (calm.matches) { shown = to; totalEl.textContent = money(to) + ' + IVA'; return; }
       const from = shown, t0 = performance.now();
-      const step = (t) => { const k = Math.min(1, (t - t0) / 380); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); totalEl.textContent = money(Math.round(shown)) + ' aprox.'; if (k < 1) tween = requestAnimationFrame(step); };
+      const step = (t) => { const k = Math.min(1, (t - t0) / 380); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); totalEl.textContent = money(Math.round(shown)) + ' + IVA'; if (k < 1) tween = requestAnimationFrame(step); };
       tween = requestAnimationFrame(step);
     };
     const update = (from) => {
@@ -183,7 +183,7 @@
       const unit = PRICE[model]; const total = n * unit + a * PRICE.unit;
       detail.textContent = `${n} ${n === 1 ? 'collar' : 'collares'} × ${money(unit)}` + (a ? ` + ${a} ${a === 1 ? 'antena' : 'antenas'} × ${money(PRICE.unit)}` : '');
       animateTo(total);
-      const msg = `Hola, me interesan ${n} ${n === 1 ? 'collar' : 'collares'} ULLAN GPS ${model === 'antenna' ? 'con antena' : '5G'} para vacas${a ? ' y ' + a + ' ' + (a === 1 ? 'antena' : 'antenas') : ''}. Estimación orientativa de equipos: ${money(total)}. ¿Podéis ayudarme?`;
+      const msg = `Hola, me interesan ${n} ${n === 1 ? 'collar' : 'collares'} ULLAN GPS ${model === 'antenna' ? 'con antena' : '4G'} para vacas${a ? ' y ' + a + ' ' + (a === 1 ? 'antena' : 'antenas') : ''}. Estimación de equipos: ${money(total)} + IVA. ¿Podéis ayudarme?`;
       wa.href = 'https://wa.me/34603682555?text=' + encodeURIComponent(msg);
     };
     $$('.calc-seg button', calc).forEach((b) => b.addEventListener('click', () => {
